@@ -1,0 +1,4 @@
+There are three kinds of mechanism to update the parameter of the shader. 
+* vkCmdUpdateBuffer/vkCmdFillBuffer: use to update the binding uniform buffer. Howerver, there is a maximum size limitation of the uniform buffer, 65536, and the offset and datasize must be a multiple 4.
+* vkMapmemory/vkUnmap: the only limitation is the memory alignment. See VkPhysicalDeviceLimits::minMemoryMapAlignment. The two interface is used to update the coherent memory allocated on the graphic device. For non-coherent memory, use vkInvalidateMappedMemoryRanges/vkFlushMappedMemoryRanges. The non-coherent memory doesn't imply memory allignment.
+* vkCmdPushConstants: only update the uniform data which is a little size, like model-view-projection matrix. However, the vulkan driver apply a maximum size of the push constant. The shader also needs to flag the uniform block as push_constant, like layout(push_constant) uniform ****.
