@@ -1,1 +1,3 @@
 The relationship between the Renderpass and Framebuffer is a little confusing. When using the for the interface **vkBeginRenderpass**, the Renderpass and Framebuffer needs to be assigned explicitly. However, the Renderpass is assigned to the VkFramebufferCreateInfo when creating the Framebuffer. **What's purpose of the compatibility between Framebuffer and Renderpass? The same questions applies for the Renderpass.**
+
+According to the official specification, The compatibility between Renderpass requires only the attachments are compatibility. No requirements is for the VkSubpassDescription. So a main Renderpass should be created for the main Framebuffer. Any other Renderpass which needs to be draw directly should be compatible with the main Renderpass.
